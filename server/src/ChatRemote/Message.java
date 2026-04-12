@@ -4,15 +4,34 @@ import java.io.Serializable;
 import java.util.Date;
 
 public class Message implements Serializable {
+
+    String idReciver;
     String idSender;
     String messageBody;
-    Date SendId;
+    Date SendDate;
 
-    public Message(String idSender, String messageBody, Date sendId) {
-
+    public Message(String idReciver,String idSender, String messageBody, Date sendDate) {
         this.idSender = idSender;
         this.messageBody = messageBody;
-        SendId = sendId;
+        this.SendDate = sendDate;
+        this.idReciver=idReciver;
+    }
+
+    @Override
+    public String toString() {
+        return
+                "idSender='" + idSender + '\'' +
+                        ", messageBody='" + messageBody + '\'' +
+                        ", SendDate=" + SendDate +'\n';
+
+    }
+
+    public String getIdReciver() {
+        return idReciver;
+    }
+
+    public void setIdReciver(String idReciver) {
+        this.idReciver = idReciver;
     }
 
     public String getIdSender() {
@@ -31,20 +50,11 @@ public class Message implements Serializable {
         this.messageBody = messageBody;
     }
 
-    public Date getSendId() {
-        return SendId;
+    public Date getSendDate() {
+        return SendDate;
     }
 
-    public void setSendId(Date sendId) {
-        SendId = sendId;
-    }
-
-    @Override
-    public String toString() {
-        return "Message{" +
-                "idSender='" + idSender + '\'' +
-                ", messageBody='" + messageBody + '\'' +
-                ", SendId=" + SendId +
-                '}';
+    public void setSendDate(Date sendDate) {
+        SendDate = sendDate;
     }
 }
