@@ -22,7 +22,7 @@ public class Client extends JFrame {
     ChatRemote r = null;
     JSplitPane js;
     JList jl;
-    static DefaultListModel model;
+    volatile DefaultListModel model;
 
 
     public Client() {
@@ -69,7 +69,7 @@ public class Client extends JFrame {
                                        try {
                                            String newMess = tf.getText();
                                            if (!newMess.isEmpty()) {
-                                               r.setMessage(new Message(idR, idS, newMess, new Date()));
+                                               r.setMessage(new Message(idS, newMess, new Date()));
                                            }
                                        } catch (RemoteException ex) {
                                            ex.printStackTrace();
@@ -86,13 +86,12 @@ public class Client extends JFrame {
                 String ps;
                 if (e.getClickCount() == 2) {
                     ps = jl.getSelectedValue().toString();
+                    System.out.println(ps);
                     new Thread(() -> {
                         while (true) {
                             try {
                                 ta.setText(r.getAllMessage(ps).toString());
-
-
-                                Thread.sleep(1000);
+                                Thread.sleep(100);
                             } catch (RemoteException | InterruptedException ex) {
                                 ex.printStackTrace();
                             }
@@ -105,8 +104,9 @@ public class Client extends JFrame {
             }
         });
         new Thread(() -> {
+            ArrayList<String> users = null;
             while (true) {
-                ArrayList<String> users = null;
+
                 try {
                     users = r.getConnecterUser();
                 } catch (RemoteException e) {
@@ -116,6 +116,11 @@ public class Client extends JFrame {
                 model.clear();
                 for (String user : users) {
                     model.addElement(user);
+                }
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
                 }
             }
 

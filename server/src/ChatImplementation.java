@@ -22,7 +22,7 @@ public class ChatImplementation extends UnicastRemoteObject implements ChatRemot
     public ArrayList<Message> getAllMessage(String id) throws RemoteException {
         ArrayList<Message>idrMessage=new ArrayList<>();
         for(Message msg :litsmesage){
-            if(msg.getIdReciver().equals(id))
+            if(msg.getIdSender().equals(id))
                 idrMessage.add(msg);
 
         }

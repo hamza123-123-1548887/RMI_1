@@ -5,16 +5,15 @@ import java.util.Date;
 
 public class Message implements Serializable {
 
-    String idReciver;
     String idSender;
     String messageBody;
     Date SendDate;
 
-    public Message(String idReciver,String idSender, String messageBody, Date sendDate) {
+    public Message(String idSender, String messageBody, Date sendDate) {
         this.idSender = idSender;
         this.messageBody = messageBody;
         this.SendDate = sendDate;
-        this.idReciver=idReciver;
+
     }
 
     @Override
@@ -26,13 +25,6 @@ public class Message implements Serializable {
 
     }
 
-    public String getIdReciver() {
-        return idReciver;
-    }
-
-    public void setIdReciver(String idReciver) {
-        this.idReciver = idReciver;
-    }
 
     public String getIdSender() {
         return idSender;
